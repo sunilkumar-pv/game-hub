@@ -1,4 +1,5 @@
 import { Grid, GridItem, Show } from "@chakra-ui/react";
+import NavBar from "./components/NavBar";
 
 function App() {
   return (
@@ -8,15 +9,15 @@ function App() {
         lg: `"nav nav" "aside main"`,
       }}
     >
-      <GridItem area="nav" bg="blue.500">
-        Nav
+      <GridItem area="nav">
+        <NavBar /> 
       </GridItem>
       <Show above="lg">
         <GridItem area="aside" bg="green.500">
           Aside
         </GridItem>
       </Show>
-      <GridItem area="main" bg="red.500">
+      <GridItem area="main" bg="orange.500">
         Main
       </GridItem>
     </Grid>
