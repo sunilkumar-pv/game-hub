@@ -13,11 +13,11 @@ function App() {
         <NavBar /> 
       </GridItem>
       <Show above="lg">
-        <GridItem area="aside" bg="green.500">
+        <GridItem area="aside">
           Aside
         </GridItem>
       </Show>
-      <GridItem area="main" bg="orange.500">
+      <GridItem area="main">
         Main
       </GridItem>
     </Grid>
