@@ -26,12 +26,11 @@ const GameGrid = ({ gameQuery }: Props) => {
             ))
           : null}
 
-
-         {!isLoading && !error && games.length === 0 && (
-            <Text fontSize="lg" color="gray.500">
-              No games found.
-            </Text>
-          )}
+        {!isLoading && !error && games.length === 0 && (
+          <Text fontSize="lg" color="gray.500">
+            No games found.
+          </Text>
+        )}
 
         {games.map((game) => (
           <GameCardContainer key={game.id}>
