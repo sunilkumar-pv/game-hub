@@ -3,7 +3,12 @@ import { BsChevronBarDown } from "react-icons/bs";
 import { Platform } from "../hooks/useGames";
 import useData from "../hooks/useData";
 
-const PlatformSelector = () => {
+interface Props {
+  onSelectPlatform: (platform: Platform) => void;
+  selectedPlatform: Platform | null;
+}
+
+const PlatformSelector = ({ onSelectPlatform, selectedPlatform }: Props) => {
   const {
     data: platforms,
     isLoading,
@@ -20,11 +25,13 @@ const PlatformSelector = () => {
         colorScheme="blue"
         size="md"
       >
-        Platform
+        {selectedPlatform ? selectedPlatform.name : "Platforms"}
       </MenuButton>
       <MenuList>
         {platforms?.map((platform) => (
-          <MenuItem key={platform.id}>{platform.name}</MenuItem>
+          <MenuItem  onClick={() => onSelectPlatform(platform)} key={platform.id}>
+            {platform.name}
+          </MenuItem>
         ))}
       </MenuList>
     </Menu>
