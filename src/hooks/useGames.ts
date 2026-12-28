@@ -1,0 +1,38 @@
+import { useState, useEffect } from "react";
+import apiClient from "../services/api-client";
+import { CanceledError } from "axios";
+
+interface Game {
+  id: number;
+  name: string; 
+}
+
+interface FetchGamesResponse {
+    count: number;
+    results: Game[];
+}
+
+
+const useGames = () => {
+  const [games, setGames] = useState<Game[]>([]);   
+  const [error, setError] = useState('');
+    
+  useEffect(() => {
+    const controller = new AbortController();
+
+    apiClient.get<FetchGamesResponse>('/games', { signal: controller.signal })
+      .then(response => {
+        setGames(response.data.results);
+      })
+      .catch(error => { 
+        if(error instanceof CanceledError) return; // Ignore the error if it's due to request cancellation
+        setError(error.message || 'Failed to fetch games');
+      });
+
+      return () => controller.abort(); // Cleanup function to abort the request if the component unmounts
+   }, [])
+
+   return { games, error };
+}   
+
+export default useGames;
