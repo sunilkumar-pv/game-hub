@@ -53,7 +53,7 @@ function App() {
         <Box paddingLeft={3}>
           <GameHeading gameQuery={gameQuery} />
 
-          <Flex marginBottom={1} marginTop={4}>
+          <Flex gap={5} marginBottom={1} marginTop={4}>
             <PlatformSelector 
               onSelectPlatform={(platform) =>
                 setGameQuery({ ...gameQuery, platform })
