@@ -1,6 +1,15 @@
 import useData from "../hooks/useData";
 import useGenres, { Genre } from "../hooks/useGenres";
-import { Button, HStack, Image, List, ListItem, Spinner, Text } from "@chakra-ui/react";
+import {
+  Button,
+  HStack,
+  Image,
+  List,
+  Heading,
+  ListItem,
+  Spinner,
+  Text,
+} from "@chakra-ui/react";
 import getCroppedImageUrl from "../services/image-url";
 
 interface Props {
@@ -16,26 +25,33 @@ const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
   if (error) return <Text>Error loading genres</Text>;
 
   return (
-    <div>
-      {/* <h2>Genres</h2> */}
+    <>
+      <Heading fontSize='2xl' marginBottom={2} marginTop={3}>Genres</Heading>
       <List>
         {genres.map((genre) => (
           <ListItem key={genre.id} paddingY={2}>
-            <HStack paddingY={2}>
+            <HStack paddingY={1}>
               <Image
                 boxSize="32px"
                 borderRadius={8}
                 src={getCroppedImageUrl(genre.image_background)}
                 objectFit="cover"
               />
-              <Button variant="link" fontSize="lg" onClick={() => onSelectGenre(genre)} fontWeight={selectedGenre?.id === genre.id ? "bold" : "normal"}>
+              <Button
+                whiteSpace="normal"
+                textAlign="left"
+                variant="link"
+                fontSize="lg"
+                onClick={() => onSelectGenre(genre)}
+                fontWeight={selectedGenre?.id === genre.id ? "bold" : "normal"}
+              >
                 {genre.name}
               </Button>
             </HStack>
           </ListItem>
         ))}
       </List>
-    </div>
+    </>
   );
 };
 
