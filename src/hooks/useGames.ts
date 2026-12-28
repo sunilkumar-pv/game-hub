@@ -43,7 +43,7 @@ const useGames = () => {
       });
 
       return () => controller.abort(); // Cleanup function to abort the request if the component unmounts
-   }, [])
+   }, []);
 
    return { games, error, isLoading };
 }   
