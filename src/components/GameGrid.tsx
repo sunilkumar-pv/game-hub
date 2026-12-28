@@ -4,14 +4,14 @@ import GameCard from "./GameCard";
 import GameCardSkeleton from "./GameCardSkeleton";
 import GameCardContainer from "./GameCardContainer";
 import { Genre } from "../hooks/useGenres";
+import { GameQuery } from "../App";
 
 interface Props {
-  selectedGenre: Genre | null;
-  selectedPlatform: Platform | null;
+  gameQuery: GameQuery;
 }
 
-const GameGrid = ({ selectedGenre, selectedPlatform }: Props) => {
-  const { data: games, error, isLoading } = useGames(selectedGenre, selectedPlatform);
+const GameGrid = ({ gameQuery }: Props) => {
+  const { data: games, error, isLoading } = useGames(gameQuery);
   const skeletons = [1, 2, 3, 4, 5, 6];
 
   return (
@@ -25,6 +25,13 @@ const GameGrid = ({ selectedGenre, selectedPlatform }: Props) => {
               </GameCardContainer>
             ))
           : null}
+
+
+         {!isLoading && !error && games.length === 0 && (
+            <Text fontSize="lg" color="gray.500">
+              No games found.
+            </Text>
+          )}
 
         {games.map((game) => (
           <GameCardContainer key={game.id}>
