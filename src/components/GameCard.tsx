@@ -17,13 +17,13 @@ const GameCard = ({ game }: Props) => {
         borderRadius="md"
       />
       <CardBody>
-        <Heading fontSize="2xl">{game.name}</Heading>
-        <HStack marginTop={2} justifyContent="space-between">
+        <HStack marginTop={2} marginBottom={3} justifyContent="space-between">
           <PlatformIconList
             platforms={game.parent_platforms?.map((p) => p.platform) ?? []}
           />
           <CriticScore score={game.metacritic || 0} />
         </HStack>
+        <Heading fontSize="2xl">{game.name}</Heading>
       </CardBody>
     </Card>
   );
