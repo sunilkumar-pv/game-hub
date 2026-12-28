@@ -18,7 +18,8 @@ interface Props {
 }
 
 const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
-  const { data: genres, isLoading, error } = useData<Genre>("/genres");
+//   const { data: genres, isLoading, error } = useData<Genre>("/genres");
+  const { data: genres, isLoading, error } = useGenres();
 
   if (isLoading) return <Spinner />;
 
@@ -26,7 +27,9 @@ const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
 
   return (
     <>
-      <Heading fontSize='2xl' marginBottom={2} marginTop={3}>Genres</Heading>
+      <Heading fontSize="2xl" marginBottom={2} marginTop={3}>
+        Genres
+      </Heading>
       <List>
         {genres.map((genre) => (
           <ListItem key={genre.id} paddingY={2}>
