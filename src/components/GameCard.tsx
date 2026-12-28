@@ -11,7 +11,7 @@ interface Props{
 
 const GameCard = ({game}: Props) => {
     return (  
-        <Card borderRadius="md" overflow="hidden" boxShadow="md">
+        <Card width="300px" borderRadius="md" overflow="hidden" boxShadow="md">
             <Image src={getCroppedImageUrl(game.background_image)} alt={game.name} borderRadius="md" />
             <CardBody>
                 <Heading fontSize="2xl">{game.name}</Heading>
